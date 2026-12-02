@@ -16,6 +16,8 @@ def _v(p, plane):
     """2D 点 -> 3D Vector.  plane='YZ' (x=0) or 'XY' (z=0)"""
     if plane == "YZ":
         return cq.Vector(0, p[0], p[1])
+    if plane == "XZ":
+        return cq.Vector(p[0], 0, p[1])
     return cq.Vector(p[0], p[1], 0)
 
 

@@ -19,16 +19,17 @@ logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 plt.rcParams["font.family"] = ["IPAGothic", "IPAPGothic", "Noto Sans CJK JP", "DejaVu Sans"]
 
 VIEWS = {
-    # name: (camera direction (視線の逆 = カメラ位置方向), view-up)
-    "front": ((0, -1, 0), (0, 0, 1)),   # 正面 (-Y から見る)
-    "side": ((1, 0, 0), (0, 0, 1)),     # 右側面 (+X から見る)
-    "top": ((0, 0, 1), (0, 1, 0)),      # 上面
-    "iso": ((1, -1.2, 0.8), (0, 0, 1)),
-    "iso2": ((-1, -1.0, 0.6), (0, 0, 1)),
+    # name: (カメラ位置の方向, 画面の上方向)。使用者は +Y 側 (手前) に立つ
+    "front": ((0, 1, 0), (0, 0, 1)),     # 正面 (手前 +Y から)
+    "back": ((0, -1, 0), (0, 0, 1)),     # 背面 (-Y から)
+    "side": ((1, 0, 0), (0, 0, 1)),      # 側面 (+X から)
+    "top": ((0, 0, 1), (0, 1, 0)),       # 上面
+    "iso": ((0.9, 1.3, 0.8), (0, 0, 1)),
+    "iso2": ((-1.0, 0.9, 0.5), (0, 0, 1)),
     "print": ((1, -1.2, 0.9), (0, 0, 1)),
 }
-VIEW_LABEL = {"front": "正面 (−Y方向から)", "side": "側面 (+X方向から)", "top": "上面 (+Z方向から)",
-              "iso": "等角", "iso2": "等角 (反対側)", "print": "印刷姿勢"}
+VIEW_LABEL = {"front": "正面 (手前 +Y から)", "back": "背面 (−Y から)", "side": "側面 (+X 方向から)",
+              "top": "上面 (+Z 方向から)", "iso": "等角", "iso2": "等角 (左手前から)", "print": "印刷姿勢"}
 
 
 def _polydata(shape, tol=0.05):
